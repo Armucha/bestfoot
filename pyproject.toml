@@ -1,0 +1,28 @@
+[project]
+name = "bestfoot"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.168.0",
+    "httpx>=0.29.0",
+    "mediapipe>=1.4.0",
+    "numpy>=2.5.5",
+    "onnxruntime-gpu[cuda,cudnn]>=1.32.0",
+    "pillow>=13.0.0",
+    "pillow-heif>=1.9.0",
+    "rawpy>=0.28.0",
+    "tokenizers>=0.23.3",
+    "uvicorn>=0.56.0",
+]
+
+[project.scripts]
+bestfoot = "bestfoot.server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

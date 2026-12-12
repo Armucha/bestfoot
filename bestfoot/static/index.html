@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bestfoot</title>
+<link rel="icon" href="/static/icon.svg">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="top">
+  <p class="mark">Bestfoot</p>
+  <nav aria-label="Steps"><ol id="steps"></ol></nav>
+  <button id="export" class="btn primary" type="button">Save profile</button>
+</header>
+<div class="bench">
+  <main id="main" tabindex="-1"></main>
+  <aside id="phone" aria-label="Profile preview"></aside>
+</div>
+<dialog id="loupe" aria-label="Photo details"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <filter id="wax" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" result="d"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -5 3.6" result="g"/>
+    <feComposite in="d" in2="g" operator="in"/>
+  </filter>
+</svg>
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>
